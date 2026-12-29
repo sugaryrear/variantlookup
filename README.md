@@ -1,4 +1,5 @@
 # Genetic Variant Lookup
+<img width="1001" height="926" alt="image" src="https://github.com/user-attachments/assets/5fa6c6f7-63d9-4789-863d-5af3046a222f" />
 
 Browser-based gene and SNP lookup with genotype comparison, gene browsing, and bulk report parsing.
 
