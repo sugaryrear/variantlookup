@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Look up a genetic variant by gene name, rsID, or reported genotype.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Genes on a Fork | Genetic Variant Lookup</title>
+    <link rel="stylesheet" href="./assets/public-ui.css?v=6">
+    <link rel="stylesheet" href="./assets/lookup.css?v=3">
+    <link rel="icon" href="./favicon.ico">
+    <script src="./scripts/variant-knowledge.js" defer></script>
+    <script src="./scripts/study-variant-catalog.js" defer></script>
+    <script src="./scripts/study-variant-knowledge.js" defer></script>
+    <script src="./assets/genotype.js?v=2" defer></script>
+    <script src="./scripts/variant-lookup.js" defer></script>
+</head>
+<body class="goaf-public lookup-page">
+    <a class="goaf-skip" href="#main">Skip to content</a>
+    <header class="public-header" id="top">
+        <div class="public-header-inner">
+            <a class="goaf-brand" href="./">
+                <img class="goaf-icon" width="20" height="20" src="./favicon.ico" alt="" aria-hidden="true">
+                Genes on a Fork
+            </a>
+            <nav aria-label="Main navigation">
+                <a href="./">Home</a>
+                <a href="./index.html" aria-current="page">Gene Lookup</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="public-main lookup-main">
+        <section class="lookup-hero" id="lookup" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <h1 id="hero-title">how SNP reporting actually works:</h1>
+                <div class="snp-explainer">
+                    <p>every person has TWO copies of every gene/chromosome position (one from mom one from dad).</p>
+                    <p>(e.g.:</p>
+                    <p>for PPARG rs1801282 the DNA letter at that exact spot can be either C or G thats why its called C/G SNP!</p>
+                    <p>(“C pairs with G” just means those are the two possible letters the SNP can have at that position. It does not mean that if you see a C in your report, it secretly means G)</p>
+                    <div class="snp-example-scroll" role="region" aria-label="PPARG rs1801282 genotype examples" tabindex="0">
+                        <table class="snp-example-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Genotype</th>
+                                    <th scope="col">What it means</th>
+                                    <th scope="col">How common</th>
+                                    <th scope="col">What it’s often called</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">C/C</th><td>Both copies have C</td><td>Most common</td><td>Pro/Pro (major allele)</td></tr>
+                                <tr><th scope="row">C/G</th><td>One copy has C, one has G</td><td>Less common</td><td>Pro/Ala (heterozygous)</td></tr>
+                                <tr><th scope="row">G/G</th><td>Both copies have G</td><td>Least common</td><td>Ala/Ala (minor allele)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Your Genetic Lifehacks Cheat Sheet (which was built from your raw data) explicitly lists:</p>
+                    <ul>
+                        <li>PPARG rs1801282</li>
+                        <li>Effect allele: G</li>
+                        <li>Your Genotype: CC</li>
+                    </ul>
+                    <p>You already know your own result at rs7412 = C/C. That means both parents had to give you a C at rs7412.</p>
+                </div>
+                <form id="variant-form" class="lookup-form">
+                    <label for="variant-query">Gene, variant, or reported result</label>
+                    <div class="lookup-input">
+                        <input id="variant-query" type="search" placeholder="COMT or MTRR A66G GG" maxlength="100" autocomplete="off" required>
+                        <button class="lookup-button" type="submit">Look up</button>
+                    </div>
+                </form>
+                <noscript><p>Enable JavaScript to use the lookup.</p></noscript>
+            </div>
+        </section>
+
+        <section class="lookup-results" id="variant-results" aria-label="Variant lookup results">
+            <div class="lookup-tools">
+                <details class="lookup-panel bulk-lookup">
+                    <summary>Paste a genetic report</summary>
+                    <form id="bulk-form" class="lookup-form">
+                        <label for="bulk-query">Report rows, one per line</label>
+                        <p id="bulk-hint">Paste text or spreadsheet rows with the variant, rsID, allele letters and optional report flag. The lookup runs in your browser.</p>
+                        <textarea id="bulk-query" rows="5" maxlength="60000" required aria-describedby="bulk-hint" placeholder="MTHFR C677T rs1801133 GG -/-&#10;MTRR A66G rs1801394 GG +/+&#10;COMT V158M rs4680 -- no call"></textarea>
+                        <button class="lookup-button" type="submit">Build report table</button>
+                    </form>
+                </details>
+                <section class="lookup-panel gene-picker-panel" aria-labelledby="gene-picker-title">
+                    <h2 class="gene-picker-title" id="gene-picker-title">Browse genes</h2>
+                    <p class="lookup-panel-intro">Choose a gene to review its reported variants and notes.</p>
+                    <div id="gene-picker" class="lookup-examples" role="group" aria-labelledby="gene-picker-title"></div>
+                </section>
+            </div>
+            <p id="variant-status" role="status" tabindex="-1" hidden></p>
+            <article id="variant-entry" class="variant-entry lookup-panel" aria-labelledby="variant-gene" tabindex="-1" hidden>
+                <h2 id="variant-gene"></h2>
+                <p id="variant-instruction" hidden></p>
+                <p>Allele pairs are specific to each rsID. For COMT rs4680, GG and CC match, AG and CT match, and AA and TT match across strands. For A/T or C/G variants, check your report’s strand when a homozygous result could map either way.</p>
+                <p id="variant-scroll-hint" class="variant-scroll-hint">Scroll across to see all columns.</p>
+                <div class="variant-table-scroll" role="region" aria-labelledby="variant-gene" tabindex="0">
+                    <table class="variant-table" aria-labelledby="variant-gene">
+                        <thead>
+                            <tr>
+                                <th scope="col">Variant / rsID</th>
+                                <th scope="col">Your result</th>
+                                <th scope="col" title="Comparison genotype in the source report, when consistent.">Report comparison</th>
+                                <th scope="col">Gene function</th>
+                                <th scope="col">Consequences</th>
+                                <th scope="col">Encourage</th>
+                                <th scope="col">Avoid</th>
+                            </tr>
+                        </thead>
+                        <tbody id="variant-rows"></tbody>
+                    </table>
+                </div>
+                <section id="pathway-notes" class="other-experiences" hidden aria-labelledby="pathway-notes-title">
+                    <h3 id="pathway-notes-title">Pathway notes</h3>
+                    <ul></ul>
+                </section>
+                <section id="other-experiences" class="other-experiences" hidden aria-labelledby="experiences-title">
+                    <h3 id="experiences-title">Other reported experiences</h3>
+                    <ul></ul>
+                </section>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

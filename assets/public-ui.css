@@ -1,0 +1,216 @@
+:root {
+    color-scheme: light;
+    --goaf-ink: #172823;
+    --goaf-muted: #51635d;
+    --goaf-base: #f7f9f8;
+    --goaf-paper: #fff;
+    --goaf-soft: #edf5f0;
+    --goaf-line: #dce5e0;
+    --goaf-accent: #17644f;
+    --goaf-deep: #104c3e;
+    --goaf-teal: #16816f;
+    --goaf-blue: #32618a;
+    --goaf-focus: #137870;
+    --goaf-radius: .85rem;
+    --goaf-shadow: 0 2px 5px #173e2f09, 0 10px 26px #173e2f06;
+    --goaf-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.goaf-public, .goaf-dashboard {
+    box-sizing: border-box;
+    margin: 0;
+    background: var(--goaf-base);
+    color: var(--goaf-ink);
+    font: 1rem/1.55 var(--goaf-font);
+    -webkit-font-smoothing: antialiased;
+}
+:is(.goaf-public, .goaf-dashboard) *, :is(.goaf-public, .goaf-dashboard) *::before,
+:is(.goaf-public, .goaf-dashboard) *::after { box-sizing: inherit; }
+:is(.goaf-public, .goaf-dashboard) :focus-visible { outline: 2px solid var(--goaf-focus); outline-offset: 4px; }
+.goaf-icon { flex: none; vertical-align: -.2em; }
+.goaf-skip {
+    position: absolute;
+    z-index: 9;
+    inset: .75rem auto auto .75rem;
+    transform: translateY(-200%);
+    padding: .65rem 1rem;
+    border-radius: .4rem;
+    background: var(--goaf-paper);
+    color: var(--goaf-deep);
+}
+.goaf-skip:focus { transform: none; }
+.goaf-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .58rem;
+    color: var(--goaf-ink);
+    font-weight: 750;
+    text-decoration: none;
+    letter-spacing: -.025em;
+}
+.goaf-brand .goaf-icon { color: var(--goaf-teal); }
+.public-header { background: var(--goaf-paper); border-bottom: 1px solid var(--goaf-line); }
+.public-header-inner {
+    width: min(100% - 2.5rem, 61rem);
+    min-height: 4.1rem;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+.public-header nav a {
+    display: inline-block;
+    padding: .35rem .65rem;
+    border-radius: .45rem;
+    color: var(--goaf-deep);
+    font-size: .9rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color .15s ease, color .15s ease, box-shadow .15s ease;
+}
+.public-header nav a:hover {
+    background: var(--goaf-deep);
+    color: var(--goaf-paper);
+    box-shadow: 0 2px 6px #104c3e33;
+}
+.public-header nav a[aria-current] { background: var(--goaf-soft); }
+.public-header nav a:focus-visible { background: var(--goaf-soft); }
+.public-main {
+    width: min(100% - 2.5rem, 61rem);
+    margin: 0 auto;
+    padding: 1.5rem 0 3rem;
+}
+.public-welcome {
+    display: grid;
+    justify-items: center;
+    padding: 1.45rem clamp(1rem, 6vw, 3.5rem);
+    margin: 0 0 1rem;
+    border: 1px solid #e3ebe5;
+    border-radius: var(--goaf-radius);
+    background: #f0f5f1;
+    text-align: center;
+}
+.public-welcome img { width: 8rem; height: 8rem; object-fit: cover; border-radius: 50%; }
+.public-welcome h1 { margin: .65rem 0 .1rem; font-size: 1.25rem; letter-spacing: -.02em; }
+.public-welcome p { max-width: 54ch; margin: .2rem 0 .85rem; color: var(--goaf-muted); font-size: .93rem; }
+.welcome-more summary {
+    display: inline-flex;
+    list-style: none;
+    align-items: center;
+    gap: .45rem;
+    padding: .45rem .75rem;
+    border: 1px solid var(--goaf-line);
+    border-radius: .5rem;
+    background: var(--goaf-paper);
+    color: var(--goaf-ink);
+    box-shadow: 0 1px 2px rgb(16 24 40 / .08);
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.welcome-more summary:hover { background: var(--goaf-soft); }
+.welcome-more summary:focus-visible { outline: 2px solid var(--goaf-teal); outline-offset: 2px; }
+.welcome-more summary::-webkit-details-marker { display: none; }
+.welcome-more .goaf-icon { width: 1rem; height: 1rem; margin-left: .1rem; stroke-width: 2.25; }
+.welcome-more[open] .goaf-icon { transform: rotate(180deg); }
+.public-welcome .welcome-more p { margin: .65rem 0 0; }
+
+.goaf-public .services-intro h1 { margin: .4rem 0 1rem; font-size: 1.9rem; letter-spacing: -.035em; }
+.goaf-public .gene-offer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    border: 1px solid var(--goaf-line);
+    border-radius: var(--goaf-radius);
+    background: var(--goaf-paper);
+    color: var(--goaf-ink);
+    box-shadow: var(--goaf-shadow);
+}
+.goaf-public .gene-offer-demo {
+    min-height: 3.6rem;
+    padding: .65rem .8rem;
+    background: var(--goaf-paper);
+    color: var(--goaf-deep);
+    border-color: var(--goaf-line);
+    border-radius: .55rem;
+}
+.goaf-public .gene-offer-demo:hover { background: var(--goaf-soft); }
+.goaf-public .gene-offer h2 {
+    margin: 0;
+    color: var(--goaf-deep);
+    font: 750 clamp(1.55rem, 4vw, 2.15rem)/1.15 var(--goaf-font);
+    letter-spacing: -.035em;
+}
+.goaf-public .gene-offer-intro { margin: .55rem 0; color: var(--goaf-muted); }
+.goaf-public .gene-offer-price { color: var(--goaf-ink); font-size: 1.45rem; }
+.goaf-public .gene-add-to-cart { border-radius: .5rem; background: var(--goaf-accent); }
+.goaf-public .gene-add-to-cart:hover:not(:disabled) { background: var(--goaf-deep); }
+.goaf-public .gene-plan-basic { background: var(--goaf-soft); color: var(--goaf-deep); }
+.goaf-public .gene-plan-disabled { background: #f6f7f6; color: #5c6862; }
+.goaf-public .gene-offer .dna-panel { margin-top: 1rem; }
+.goaf-public .gene-offer .dna-panel[hidden] { display: none; }
+.goaf-public .gene-learn h3 { color: var(--goaf-ink); }
+.goaf-public .gene-learn details { border-color: var(--goaf-line); }
+.goaf-public .gene-learn summary { color: var(--goaf-ink); }
+.goaf-public .gene-learn summary::after { color: var(--goaf-teal); }
+.goaf-public .gene-learn details p { color: var(--goaf-muted); }
+.public-features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.dna-guide-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.public-features { padding: 1.2rem 0; }
+.public-feature { display: flex; align-items: flex-start; gap: .75rem; }
+.public-feature h2 { margin: 0; font-size: .99rem; }
+.public-feature p { margin: .15rem 0 0; color: var(--goaf-muted); font-size: .88rem; }
+.feature-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.1rem;
+    height: 2.1rem;
+    border-radius: .55rem;
+    color: var(--goaf-deep);
+    background: var(--goaf-soft);
+}
+.public-feature:nth-child(2) .feature-icon { background: #eaf1f8; color: var(--goaf-blue); }
+.goaf-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .8rem 1rem;
+    border: 1px solid #eddaa1;
+    border-radius: .65rem;
+    background: #fff9e9;
+    color: #704414;
+    font-size: .875rem;
+}
+.goaf-notice p { margin: 0; }
+.goaf-notice strong { margin-right: .24rem; }
+.goaf-notice > .goaf-icon { margin-top: .1rem; }
+.dna-guide { padding-top: 2.3rem; text-align: center; }
+.dna-guide h2 { margin: 0 0 .35rem; font-size: clamp(1.25rem, 4vw, 1.65rem); letter-spacing: -.025em; }
+.dna-guide h2 .goaf-icon { color: var(--goaf-teal); }
+.dna-guide > p { margin: 0 auto 1.15rem; color: var(--goaf-muted); font-size: .92rem; }
+.dna-guide-card {
+    padding: 1rem 1.12rem;
+    border: 1px solid var(--goaf-line);
+    border-radius: var(--goaf-radius);
+    background: var(--goaf-paper);
+    text-align: start;
+    box-shadow: var(--goaf-shadow);
+}
+.dna-guide-card h3 { margin: 0; font-size: 1.06rem; }
+.dna-guide-card ol { margin: .65rem 0 .85rem; padding-left: 1.4rem; font-size: .89rem; }
+.dna-guide-card li { padding-left: .18rem; margin: .4rem 0; }
+.dna-guide-card li::marker { color: var(--goaf-teal); font-weight: 750; }
+.dna-guide-card a, .public-back { color: var(--goaf-deep); font-size: .88rem; font-weight: 650; }
+.dna-guide-card a .goaf-icon, .public-back .goaf-icon { width: 1rem; height: 1rem; }
+.dna-guide .dna-guide-extract { margin-top: 1rem; }
+
+@media (max-width: 680px) {
+    .public-header-inner, .public-main { width: calc(100% - 2rem); }
+    .public-header-inner { min-height: 3.4rem; }
+    .public-main { padding-top: 1rem; }
+    .goaf-public .gene-offer, .public-features { grid-template-columns: 1fr; }
+    .public-welcome { padding-block: 1.2rem; }
+    .dna-guide { padding-top: 1.6rem; }
+}
